@@ -1,0 +1,9 @@
+-- 04_station_recovery.sql
+-- Analysis C: Station-level recovery divergence -- which stations came back, which didn't?
+-- Analysis D: Directional imbalance -- full trains one way, empty the other?
+-- Analysis E: OD pair churn -- which specific journeys grew or died? (RANK() over growth/decline)
+--
+-- TODO:
+--   1. 2019 vs latest-year trips by station, % of 2019 recovered, sorted ascending.
+--   2. Self-join outbound vs inbound flow by hour/segment on weekdays to find net imbalance.
+--   3. Top movers (growth and decline) among OD pairs using window functions.

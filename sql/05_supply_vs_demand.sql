@@ -1,0 +1,11 @@
+-- 05_supply_vs_demand.sql
+-- Stretch goal: join demand (ridership) to supply (GTFS scheduled trains) to compute
+-- riders-per-scheduled-train by hour and segment -- the metric that turns this into an actual
+-- operations recommendation instead of a ridership trend chart.
+--
+-- TODO:
+--   1. Load GTFS stop_times.txt / trips.txt / calendar.txt into DuckDB.
+--   2. Compute scheduled trains per hour per segment.
+--   3. Join to demand and compute riders per scheduled train.
+--   4. Identify segments/hours where this diverges most from the system median -- those are your
+--      reallocation candidates.

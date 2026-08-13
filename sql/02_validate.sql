@@ -1,0 +1,12 @@
+-- 02_validate.sql
+-- Sanity-check the loaded data before trusting any downstream analysis.
+--
+-- TODO:
+--   1. Row counts, date range, and total trips per year -- does coverage look complete?
+--   2. Which station codes exist in which years? (new stations opened in 2017/2020 will show up
+--      as "new" -- decide how you'll handle that so it doesn't look like phantom ridership growth)
+--   3. Cross-check annual totals against BART's published figures:
+--        CY2025: 55,610,841 total trips
+--        CY2024: 50,656,380 total trips
+--      If your numbers don't land close, you have a loading bug -- find and document it before
+--      moving on.

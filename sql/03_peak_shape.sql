@@ -1,0 +1,9 @@
+-- 03_peak_shape.sql
+-- Analysis A: Peak flattening -- how concentrated is weekday demand in the AM/PM peak now vs 2019?
+-- Analysis B: Tue-Thu compression -- did Mon/Fri collapse relative to midweek?
+--
+-- TODO:
+--   1. Weekday hourly trip shares by year (headline number: % of weekday trips in the 7-9am peak,
+--      2019 vs latest year).
+--   2. Average daily trips by day-of-week, by year -- look for the midweek compression pattern.
+--   3. Decide whether to exclude federal holidays and document that decision.
