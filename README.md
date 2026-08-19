@@ -47,9 +47,19 @@ bart.gov itself. The GTFS schedule feed was under a different page, BART's Devel
 ## Data caveats
 
 1. **"Number of Exits" counts completed trips at the destination**, not entries.
-2. **The station set is not the same across years.** Warm Springs opened 2017, Milpitas and
-   Berryessa opened 2020. Comparing station totals year over year without accounting for this
-   would make it look like those stations had huge growth when really they just didn't exist yet.
+2. **The station set is not the same across years, but not all "new" stations are actually a
+   problem.** Checked this directly instead of just assuming: Milpitas has 90 rows / 340 total
+   trips in 2019, Berryessa has 82 rows / 284 total trips, both basically nothing compared to a
+   real station like 12TH (278,088 rows / 3.85 million trips that same year). Looks like
+   pre-opening test activity (test trains, employee badge taps, etc.), not real ridership, since
+   both stations officially opened in 2020. Since they technically show up in 2019 but at noise
+   level, just checking "first year a station appears" isn't enough to catch this, need to
+   exclude Milpitas and Berryessa from any 2019-baseline comparison (station recovery analysis
+   especially).
+   Warm Springs, on the other hand, opened back in 2017, and checking it the same way shows
+   191,712 rows / 1.28 million trips in 2019, same order of magnitude as a normal station. So
+   Warm Springs is fine to include in a 2019 baseline, it's specifically Milpitas and Berryessa
+   that need the exclusion.
 3. **2020-2023 are excluded** since the pandemic disruption makes them not comparable.
 4. **Fare gate replacement** may have affected counting/evasion rates partway through the data.
 5. **Weekday averages hide holidays** since a Tuesday that's also July 4th will drag the average
