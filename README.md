@@ -15,9 +15,27 @@ read, so it should go first._
 
 ## Key findings
 
-_TBD, will list 3-4 findings with real numbers once I've run the analysis: peak-hour share of
-weekday trips in 2019 vs. now, the weekday pattern shift, which stations recovered and which
-didn't, that kind of thing._
+**Weekday peak hours are less concentrated than they used to be, and midday picked up the
+difference.**
+
+I checked what share of weekday trips fall in each hour, comparing 2019 (before the pandemic) to
+2025 (now). The morning peak (7-9am) went from 20.14% of weekday trips down to 18.05%. The
+evening peak (5-7pm) shows almost the same pattern, 22.59% down to 20.43%. Both peaks dropped by
+roughly the same amount, so this isn't just a morning thing.
+
+At the same time, midday (noon-2pm) grew from 5.75% to 7.43% of weekday trips, about a 29%
+relative increase. 4pm grew a lot too (7.65% to 8.82%), which suggests the evening rush isn't just
+shrinking, it's starting earlier and spreading out more instead of staying concentrated right at
+5-6pm.
+
+One thing worth flagging: raw ridership is also just lower across the board in 2025 (total weekday
+trips are only about 46% of 2019 levels), so every individual hour's raw trip count looks smaller
+too, that's a separate fact from the finding above. I used share of the day instead of raw counts
+specifically because that's what isolates whether the *pattern* of the day changed, not just
+whether overall volume did.
+
+_More findings TBD: which stations recovered and which didn't, directional imbalance, that kind
+of thing._
 
 ## Data
 
