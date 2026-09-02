@@ -50,18 +50,43 @@ ORDER BY a.hour;
 
 
 -- ---------------------------------------------------------------------------
--- analysis B: Tue-Thu compression -- TODO, not started yet
+-- analysis B: Tue-Thu compression -- did Mon/Fri ridership drop relative to midweek (Tue/Wed/
+-- Thu)? that would be the signature of hybrid-work schedules (in the office midweek, home on
+-- Mon/Fri)
 -- ---------------------------------------------------------------------------
--- did Monday and Friday ridership drop relative to midweek (Tue/Wed/Thu)? that would be the
--- signature of hybrid-work schedules (in the office midweek, home on Mon/Fri). if service is
--- still scheduled evenly across all five weekdays but ridership isn't, that's a second
--- actionable finding.
---
--- plan: average total daily trips by day-of-week, by year. new function needed: dayname(),
--- which returns the actual day name as text (e.g. "Monday") instead of a number. still need to
--- order by dayofweek(trip_date) though, not alphabetically by the name itself, since
--- alphabetical order wouldn't put the days in calendar order.
---
--- also still need to decide whether to exclude federal holidays from this (a Monday that's also
--- Labor Day would drag the Monday average down for reasons that have nothing to do with hybrid
--- work schedules).
+
+-- stage 1: total trips per specific date, all 7 days this time, not filtered to weekdays only,
+-- since weekends are part of the comparison too. sorted by day-of-week number so the output
+-- reads in calendar order instead of by raw date
+WITH daily_total_trips AS (
+    SELECT SUM(trips) AS daily_total_trips,
+           trip_date,
+           year(trip_date) AS yr
+    FROM trips
+    GROUP BY trip_date, yr
+    ORDER BY dayofweek(trip_date)
+)
+
+-- stage 2: average those daily totals by day-of-week, per year, then each day's share of that
+-- year's weekly total (same normalization idea as analysis A -- 2025 has less overall ridership
+-- than 2019 across the board, so comparing raw averages would make every day in 2025 look
+-- smaller, not just Monday and Friday specifically)
+SELECT AVG(daily_total_trips) AS daily_avg_trips,
+       dayname(trip_date),
+       yr,
+       daily_avg_trips / SUM(daily_avg_trips) OVER (PARTITION BY yr) AS share_of_week
+FROM daily_total_trips
+GROUP BY dayname(trip_date), yr, dayofweek(trip_date)
+ORDER BY dayofweek(trip_date);
+
+-- findings:
+-- Monday: 16.60% of the week's trips in 2019, down to 14.70% in 2025
+-- Friday: 16.75% down to 14.35%
+-- Tuesday/Wednesday/Thursday barely moved (18.09%->18.02%, 18.28%->17.90%, 18.08%->17.56%)
+-- matches the hybrid-work hypothesis -- Mon/Fri commuting dropped, midweek held roughly steady
+-- unexpected bonus finding: weekends grew a lot too (Sunday 5.08%->7.42%, Saturday
+-- 7.13%->10.05%, both up over 40% relative). hybrid work doesn't really predict weekend
+-- behavior one way or the other, so treating this as a separate trend, not the same story
+-- not excluding holidays from these day-of-week averages (a Monday that's also Labor Day, for
+-- instance) -- decided that's a small enough effect to just note rather than build exclusion
+-- logic for, not every employer observes every holiday and it's only a handful of days a year

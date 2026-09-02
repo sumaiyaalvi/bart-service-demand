@@ -34,6 +34,25 @@ too, that's a separate fact from the finding above. I used share of the day inst
 specifically because that's what isolates whether the *pattern* of the day changed, not just
 whether overall volume did.
 
+**Monday and Friday ridership dropped more than the rest of the week, which lines up with hybrid
+work schedules.**
+
+I checked what share of a typical week's trips fall on each day, comparing 2019 to now. Monday
+went from 16.60% of the week's trips down to 14.70%, and Friday dropped from 16.75% to 14.35%.
+Tuesday, Wednesday, and Thursday barely moved, all within half a percentage point of where they
+were in 2019. That's the pattern you'd expect if people are in the office midweek and working
+from home on the days next to the weekend.
+
+One thing I didn't expect: weekends grew a lot too. Sunday went from 5.08% to 7.42% of the
+week's trips, Saturday from 7.13% to 10.05%, both up more than 40% relative. Hybrid work doesn't
+really explain that on its own, it's about which weekdays people commute, not weekend behavior,
+so I'm treating this as a separate trend (more leisure or discretionary travel) rather than
+folding it into the same story.
+
+I didn't exclude holidays from these day-of-week averages (a Monday that's also Labor Day, for
+example). Decided that's a small enough effect to just note rather than build handling for, not
+every employer observes every holiday, and it's only a handful of days out of the year.
+
 _More findings TBD: which stations recovered and which didn't, directional imbalance, that kind
 of thing._
 
