@@ -53,8 +53,22 @@ I didn't exclude holidays from these day-of-week averages (a Monday that's also 
 example). Decided that's a small enough effect to just note rather than build handling for, not
 every employer observes every holiday, and it's only a handful of days out of the year.
 
-_More findings TBD: which stations recovered and which didn't, directional imbalance, that kind
-of thing._
+**Stations did not recover evenly.**
+
+I compared each station's total trips in 2019 to 2025. Warm Springs (29.8%), Montgomery St
+(33.1%), Millbrae (34.6%), North Concord (35.5%), Pleasant Hill (36.6%), and Fremont (38.6%) came
+back the least. San Francisco airport recovered the most at 75.3%, followed by Antioch (63.9%),
+Richmond (60.4%), Pittsburg/Bay Point (58.4%), and Downtown Berkeley (58.4%). No station was
+above 100%.
+
+It isn't a clean "suburban stations are low" story. Dublin/Pleasanton and West Dublin are around
+40%, but Antioch, Pittsburg, and Richmond are also far from downtown and recovered better than
+most. Airport trips not depending on office schedules is probably why SFIA is on top, but I
+haven't tested that. Warm Springs being last is probably partly because of the 2020 extension
+(see caveat 7), so I wouldn't read it as the worst-recovered station.
+
+_More findings TBD: directional imbalance, which specific trips grew or shrank, that kind of
+thing._
 
 ## Data
 
@@ -106,6 +120,11 @@ bart.gov itself. The GTFS schedule feed was under a different page, BART's Devel
    issue on my end). BART does publish monthly ridership numbers for 2026 elsewhere on their site,
    so the gap seems specific to this one hourly file's pipeline, not a lack of 2026 data overall.
    Scope got adjusted to 2019/2024/2025 because of this.
+7. **Warm Springs' low recovery is probably partly a network change.** In 2019 it was the end of
+   the line. Milpitas and Berryessa opened in 2020, so riders further south could board there
+   instead. That means some of its drop is riders shifting stations, not riders leaving. I haven't
+   checked this directly. Also, station totals use `origin`, so they only count departures from a
+   station, not arrivals.
 
 ## Stack
 
